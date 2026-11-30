@@ -1,0 +1,9 @@
+# Hint 2: the classes and what each does
+
+- `wpi::math::SimpleMotorFeedforward<wpi::units::meters>(ks, kv, ka)` turns a wheel speed in meters per second into the volts that hold it. Its constructor takes unit types: `wpi::units::volt_t{kKs}` for kS, and `wpi::units::unit_t<wpi::math::SimpleMotorFeedforward<wpi::units::meters>::kv_unit>{kKv}` for kV, and the same with `ka_unit` for kA. `Calculate(speed)` is all you need for the drive.
+- `wpi::math::PIDController` turns a measured value and a goal into a correction. Build one for the wheel speed (feed it `driveEncoder_.GetRate()`) and one for the steer angle (feed it the angle in radians). `Calculate(measurement, setpoint)` returns a plain `double`.
+- `EnableContinuousInput(-std::numbers::pi, std::numbers::pi)` on the steer controller tells it that the input wraps around, so it always takes the short way to the goal (header `<numbers>`).
+- `wpi::math::Rotation2d` holds an angle. `wpi::math::Rotation2d{wpi::units::radian_t{radians}}` wraps the steer encoder reading. `.Radians()` gives back a `wpi::units::radian_t` and `.Radians().value()` the plain `double`. `wpi::units::` types are numbers with a unit attached; `.value()` strips the unit and `wpi::units::volt_t{x}` adds one.
+- `desired.Optimize(currentAngle)` returns a new `SwerveModuleVelocity`: if the turn would be more than a quarter turn, it flips the speed and turns the angle by half a turn instead. The object you call it on does not change.
+- `.CosineScale(currentAngle)` returns a new object whose speed is shrunk by the cosine of the angle error. While the module still points the wrong way the wheel drives gently, and at full speed once it points right.
+- `velocity` (a `wpi::units::meters_per_second_t`) and `angle` (a `wpi::math::Rotation2d`) are public members of the object that comes back.
