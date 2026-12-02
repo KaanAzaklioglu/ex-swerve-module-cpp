@@ -10,8 +10,8 @@
       </trusted-artifacts>
    </configuration>
    <components>
-      <component group="dev.codeblvd" name="swerve-module-grader-cpp" version="0.1.0">
-         <artifact name="swerve-module-grader-cpp-0.1.0-linuxx86-64.zip"><sha256 value="23bae40fb44713f283f032679a0927284b9d1b89d5a1c89573724f36dbbdd64f"/></artifact>
+      <component group="dev.codeblvd" name="swerve-module-grader-cpp" version="0.1.1">
+         <artifact name="swerve-module-grader-cpp-0.1.1-linuxx86-64.zip"><sha256 value="864b03508bd1585b97206aab1e54c018e790a7a594f78e6e68ff8cfeafea073f"/></artifact>
       </component>
    </components>
 </verification-metadata>
