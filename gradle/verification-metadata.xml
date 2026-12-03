@@ -12,6 +12,7 @@
    <components>
       <component group="dev.codeblvd" name="swerve-module-grader-cpp" version="0.1.1">
          <artifact name="swerve-module-grader-cpp-0.1.1-linuxx86-64.zip"><sha256 value="864b03508bd1585b97206aab1e54c018e790a7a594f78e6e68ff8cfeafea073f"/></artifact>
+         <artifact name="swerve-module-grader-cpp-0.1.1-linuxarm64.zip"><sha256 value="e8369b72c5404c600e51bb36851782dc5dddba9d2ddc9d2e09bb4baa2773d0c5"/></artifact>
       </component>
    </components>
 </verification-metadata>
